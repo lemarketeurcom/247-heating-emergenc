@@ -1,8 +1,9 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Wrench, Flame, CheckCircle, Lightning, Gauge, Drop } from '@phosphor-icons/react'
+import { Wrench, Flame, CheckCircle, Lightning, Gauge, Drop, Phone } from '@phosphor-icons/react'
 import type { Service } from '@/lib/types'
+import { CONTACT_INFO } from '@/lib/constants'
 
 interface ServiceCardProps {
   service: Service
@@ -77,12 +78,14 @@ export function ServiceCard({ service, onContactClick }: ServiceCardProps) {
       </CardContent>
       
       <CardFooter className="relative z-10">
-        <Button 
-          onClick={onContactClick}
-          className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-base py-6 shadow-md hover:shadow-lg transition-all duration-300 group-hover:scale-105"
-        >
-          Get This Service
-        </Button>
+        <a href={`tel:${CONTACT_INFO.phone}`} className="w-full">
+          <Button 
+            className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-base py-6 shadow-md hover:shadow-lg transition-all duration-300 group-hover:scale-105"
+          >
+            <Phone size={20} weight="fill" className="mr-2" />
+            Get This Service
+          </Button>
+        </a>
       </CardFooter>
     </Card>
   )
