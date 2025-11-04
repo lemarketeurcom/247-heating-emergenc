@@ -1,5 +1,96 @@
+import { useState, useEffect } from 'react'
+import { Toaster } from '@/components/ui/sonner'
+import { Navigation } from '@/components/Navigation'
+import { Footer } from '@/components/Footer'
+import { MobileContactBar } from '@/components/MobileContactBar'
+import { ContactDialog } from '@/components/ContactDialog'
+import { HomePage } from '@/components/pages/HomePage'
+import { ServicesPage } from '@/components/pages/ServicesPage'
+import { CoveragePage } from '@/components/pages/CoveragePage'
+import { AboutPage } from '@/components/pages/AboutPage'
+import { ContactPage } from '@/components/pages/ContactPage'
+import { useKV } from '@github/spark/hooks'
+
 function App() {
-    return <div></div>
+  const [currentPage, setCurrentPage] = useKV('current-page', 'home')
+  const [userPostcode, setUserPostcode] = useKV<string | null>('user-postcode', null)
+  const [contactDialogOpen, setContactDialogOpen] = useState(false)
+  const [selectedService, setSelectedService] = useState<string | undefined>()
+
+  const page = currentPage || 'home'
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [page])
+
+  const handlePostcodeSubmit = (postcode: string) => {
+    setUserPostcode(postcode)
+    setCurrentPage('services')
+  }
+
+  const handleNavigate = (page: string) => {
+    setCurrentPage(page)
+  }
+
+  const handleContactClick = (service?: string) => {
+    setSelectedService(service)
+    setContactDialogOpen(true)
+  }
+
+  const renderPage = () => {
+    switch (page) {
+      case 'home':
+        return (
+          <HomePage 
+            onPostcodeSubmit={handlePostcodeSubmit}
+            onContactClick={() => handleContactClick()}
+          />
+        )
+      case 'services':
+        return (
+          <ServicesPage 
+            postcode={userPostcode || undefined}
+            onContactClick={() => handleContactClick()}
+          />
+        )
+      case 'coverage':
+        return <CoveragePage />
+      case 'about':
+        return <AboutPage />
+      case 'contact':
+        return <ContactPage onRequestQuote={() => handleContactClick()} />
+      default:
+        return (
+          <HomePage 
+            onPostcodeSubmit={handlePostcodeSubmit}
+            onContactClick={() => handleContactClick()}
+          />
+        )
+    }
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navigation currentPage={page} onNavigate={handleNavigate} />
+      
+      <main className="flex-1 pb-20 md:pb-0">
+        {renderPage()}
+      </main>
+
+      <Footer onNavigate={handleNavigate} />
+      
+      <MobileContactBar />
+
+      <ContactDialog 
+        open={contactDialogOpen}
+        onOpenChange={setContactDialogOpen}
+        selectedService={selectedService || ''}
+        defaultPostcode={userPostcode || ''}
+      />
+
+      <Toaster position="top-center" />
+    </div>
+  )
 }
 
 export default App
