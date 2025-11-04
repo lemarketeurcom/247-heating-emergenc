@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Wrench, Flame, CheckCircle, Lightning } from '@phosphor-icons/react'
+import { Wrench, Flame, CheckCircle, Lightning, Gauge, Drop } from '@phosphor-icons/react'
 import type { Service } from '@/lib/types'
 
 interface ServiceCardProps {
@@ -13,65 +13,73 @@ export function ServiceCard({ service, onContactClick }: ServiceCardProps) {
   const getIcon = () => {
     switch (service.icon) {
       case 'wrench':
-        return <Wrench size={32} weight="duotone" />
+        return <Wrench size={40} weight="duotone" />
       case 'flame':
-        return <Flame size={32} weight="duotone" />
+        return <Flame size={40} weight="duotone" />
       case 'check-circle':
-        return <CheckCircle size={32} weight="duotone" />
+        return <CheckCircle size={40} weight="duotone" />
       case 'lightning':
-        return <Lightning size={32} weight="duotone" />
+        return <Lightning size={40} weight="duotone" />
+      case 'gauge':
+        return <Gauge size={40} weight="duotone" />
+      case 'drop':
+        return <Drop size={40} weight="duotone" />
       default:
-        return <Wrench size={32} weight="duotone" />
+        return <Wrench size={40} weight="duotone" />
     }
   }
 
   const getCategoryBadge = () => {
     const colors = {
-      boiler: 'bg-primary/10 text-primary',
-      heating: 'bg-accent/10 text-accent-foreground',
-      plumbing: 'bg-secondary/10 text-secondary-foreground',
-      emergency: 'bg-destructive/10 text-destructive'
+      boiler: 'bg-blue-100 text-blue-800 border-blue-200',
+      heating: 'bg-orange-100 text-orange-800 border-orange-200',
+      plumbing: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+      emergency: 'bg-red-100 text-red-800 border-red-200'
     }
     
     return (
-      <Badge className={colors[service.category]}>
+      <Badge className={`${colors[service.category]} border font-medium`}>
         {service.category.charAt(0).toUpperCase() + service.category.slice(1)}
       </Badge>
     )
   }
 
   return (
-    <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-t-4 border-t-transparent hover:border-t-accent h-full flex flex-col">
-      <CardHeader>
-        <div className="flex items-start justify-between mb-3">
-          <div className="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
+    <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-t-4 border-t-transparent hover:border-t-accent h-full flex flex-col relative overflow-hidden bg-gradient-to-br from-card to-card/50">
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/0 via-accent/0 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      
+      <CardHeader className="relative z-10">
+        <div className="flex items-start justify-between mb-4">
+          <div className="w-16 h-16 bg-gradient-to-br from-accent/20 to-accent/10 rounded-xl flex items-center justify-center text-accent group-hover:from-accent group-hover:to-accent/90 group-hover:text-accent-foreground transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-md">
             {getIcon()}
           </div>
           {getCategoryBadge()}
         </div>
-        <CardTitle className="text-xl font-semibold text-foreground group-hover:text-accent transition-colors">
+        <CardTitle className="text-2xl font-bold text-foreground group-hover:text-accent transition-colors">
           {service.title}
         </CardTitle>
-        <CardDescription className="text-base leading-relaxed">
+        <CardDescription className="text-base leading-relaxed text-muted-foreground mt-2">
           {service.description}
         </CardDescription>
       </CardHeader>
       
-      <CardContent className="flex-1">
-        <ul className="space-y-2">
-          {service.features.map((feature, index) => (
-            <li key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
-              <CheckCircle size={16} weight="fill" className="text-accent flex-shrink-0" />
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
+      <CardContent className="flex-1 relative z-10">
+        <div className="bg-muted/30 rounded-lg p-4 backdrop-blur-sm">
+          <ul className="space-y-3">
+            {service.features.map((feature, index) => (
+              <li key={index} className="flex items-start gap-3 text-sm text-foreground group/item">
+                <CheckCircle size={18} weight="fill" className="text-accent flex-shrink-0 mt-0.5 group-hover/item:scale-110 transition-transform" />
+                <span className="leading-relaxed">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </CardContent>
       
-      <CardFooter>
+      <CardFooter className="relative z-10">
         <Button 
           onClick={onContactClick}
-          className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+          className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-base py-6 shadow-md hover:shadow-lg transition-all duration-300 group-hover:scale-105"
         >
           Get This Service
         </Button>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ServiceCard } from '../ServiceCard'
+import { AnimatedCallButton } from '../AnimatedCallButton'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -47,11 +48,16 @@ export function ServicesPage({ postcode, onContactClick }: ServicesPageProps) {
                 ? `Heating Services in ${area || postcode}` 
                 : 'Our Heating Services'}
             </h1>
-            <p className="text-xl text-primary-foreground/90 leading-relaxed">
+            <p className="text-xl text-primary-foreground/90 leading-relaxed mb-6">
               {postcode 
                 ? `We provide comprehensive heating and boiler services in ${postcode} and surrounding areas. All work carried out by Gas Safe registered engineers with a 12-month guarantee.`
                 : 'Professional heating, boiler, and plumbing services across the UK. Gas Safe registered engineers available 24/7 for emergencies.'}
             </p>
+            {postcode && (
+              <div className="mt-6">
+                <AnimatedCallButton />
+              </div>
+            )}
           </div>
         </div>
       </div>

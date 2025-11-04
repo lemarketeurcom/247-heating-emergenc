@@ -12,6 +12,13 @@ A professional emergency heating services portal for 247heating.co.uk that provi
 
 ## Essential Features
 
+### SEO & Meta Tags Implementation
+- **Functionality**: Comprehensive meta tags, Open Graph, Twitter Cards, and structured data for search engines
+- **Purpose**: Maximize search engine visibility and social media sharing appearance
+- **Trigger**: Page loads with optimized meta information
+- **Progression**: Search engines crawl → index with rich snippets → improved rankings → social shares display properly
+- **Success criteria**: All major SEO meta tags present, structured data validates, canonical URLs set, social previews work
+
 ### Postcode Service Checker
 - **Functionality**: Validates UK postcodes and displays service availability
 - **Purpose**: Instantly confirms coverage area and builds user confidence
@@ -20,18 +27,18 @@ A professional emergency heating services portal for 247heating.co.uk that provi
 - **Success criteria**: Valid UK postcodes route to service page; invalid postcodes show friendly error message
 
 ### Emergency Contact System
-- **Functionality**: Multiple contact methods (phone call, WhatsApp) prominently displayed
-- **Purpose**: Provide immediate access to emergency heating services
-- **Trigger**: Click on "Call Now" or "WhatsApp Us" buttons throughout site
+- **Functionality**: Multiple contact methods (phone call, WhatsApp) prominently displayed, with animated call button on services page
+- **Purpose**: Provide immediate access to emergency heating services with eye-catching CTAs
+- **Trigger**: Click on "Call Now" or "WhatsApp Us" buttons throughout site; animated button pulses for attention
 - **Progression**: User clicks contact button → initiates phone call (tel: link) or WhatsApp chat → direct connection to 07428 693250
-- **Success criteria**: Contact buttons work on all devices; WhatsApp opens with pre-filled message
+- **Success criteria**: Contact buttons work on all devices; WhatsApp opens with pre-filled message; animated button grabs attention without being distracting
 
 ### Service Catalog Display
-- **Functionality**: Comprehensive list of heating services with descriptions and imagery
-- **Purpose**: Educate customers about available services and encourage bookings
+- **Functionality**: Enhanced comprehensive list of heating services with gradient cards, improved hover effects, and professional imagery
+- **Purpose**: Educate customers about available services and encourage bookings with visually appealing presentation
 - **Trigger**: Navigate to services page or click service category
-- **Progression**: User views service grid → reads service details → sees pricing/features → clicks CTA button → contact options appear
-- **Success criteria**: All services displayed with professional images, clear descriptions, and prominent CTAs
+- **Progression**: User views enhanced service grid → sees gradient cards with hover animations → reads service details → sees pricing/features → clicks CTA button → contact options appear
+- **Success criteria**: All services displayed with professional styling, gradient backgrounds, enhanced icons, 3D hover effects, clear descriptions, and prominent CTAs
 
 ### Multi-Page Navigation
 - **Functionality**: Full website structure with Home, Services, Coverage Areas, About, Contact pages
@@ -98,27 +105,31 @@ Animations should be purposeful and restrained, emphasizing professionalism whil
 ## Component Selection
 
 - **Components**:
-  - **Button**: Primary CTAs (Call Now, WhatsApp, Get Quote) with orange accent; secondary actions with blue outline
+  - **Button**: Primary CTAs (Call Now, WhatsApp, Get Quote) with orange accent; animated call button with pulse effect and glow
   - **Input**: Postcode checker with large, prominent styling; form fields with floating labels and inline validation
-  - **Card**: Service offerings with image, title, description, and CTA; coverage area cards
+  - **Card**: Enhanced service offerings with gradient backgrounds, image overlays, title, description, and CTA; coverage area cards
   - **Dialog**: Mobile navigation overlay; contact form modal
   - **Separator**: Between service sections and footer segments
-  - **Badge**: "24/7 Available", "Gas Safe Registered", "Emergency Service" indicators
+  - **Badge**: "24/7 Available", "Gas Safe Registered", "Emergency Service" indicators with shadows
   - **Accordion**: FAQ section with common heating service questions
   - **Tabs**: Service category filtering (Boilers, Heating, Plumbing, Emergency)
   - **Form**: Quote request with react-hook-form validation
 
 - **Customizations**:
-  - Hero postcode input with custom large sizing and integrated button
+  - Hero section with Unsplash heating/plumbing background image overlay
+  - Animated call-to-action button with pulse, bounce, and glow effects on services page
+  - Hero postcode input with custom large sizing and integrated button with enhanced shadows
   - Emergency contact sticky footer on mobile with dual-action buttons
-  - Service cards with hover elevation and orange accent border
+  - Service cards with gradient backgrounds, 3D hover elevation, scale transforms, and orange accent border
+  - Enhanced card icons with size increase and rotation on hover
   - Custom navigation with logo and prominent phone number in header
   - Coverage area map-style grid showing UK regions
 
 - **States**:
-  - Buttons: Default (solid orange), Hover (deeper orange with lift), Active (pressed state), Focus (blue ring), Loading (spinner for form submissions)
+  - Buttons: Default (solid orange), Hover (deeper orange with lift and scale), Active (pressed state), Focus (blue ring), Loading (spinner for form submissions)
+  - Animated Button: Pulse animation on default, bounce effect on icon, glow effect, scale on hover
   - Inputs: Default (border), Focus (blue ring with orange border), Error (red border with message), Success (green check icon)
-  - Cards: Rest (flat), Hover (elevated shadow, orange border-top), Active (slightly pressed)
+  - Cards: Rest (flat with gradient), Hover (elevated shadow, 3D transform, orange border-top, icon rotation), Active (slightly pressed)
   - Nav Links: Default, Hover (orange underline), Active (orange text)
 
 - **Icon Selection**:
