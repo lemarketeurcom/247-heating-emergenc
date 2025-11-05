@@ -96,18 +96,23 @@ export function Hero({ onPostcodeSubmit }: HeroProps) {
           </form>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href={`tel:${CONTACT_INFO.phone}`}>
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-base px-8 w-full sm:w-auto shadow-xl hover:shadow-2xl transition-all hover:scale-105">
-                <Phone size={24} weight="bold" className="mr-2" />
-                Call Now: 07428 693250
-              </Button>
-            </a>
-            <a href={`https://wa.me/${CONTACT_INFO.whatsapp}?text=Hello, I need help with my heating system`} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" variant="outline" className="bg-background/10 hover:bg-background/20 border-primary-foreground/30 text-primary-foreground font-semibold text-base px-8 w-full sm:w-auto backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all hover:scale-105">
-                <WhatsappLogo size={24} weight="fill" className="mr-2" />
-                WhatsApp Us
-              </Button>
-            </a>
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = `tel:${CONTACT_INFO.phone}`}
+              className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-base px-8 w-full sm:w-auto shadow-xl hover:shadow-2xl transition-all hover:scale-105"
+            >
+              <Phone size={24} weight="bold" className="mr-2" />
+              Call Now: 07428 693250
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline" 
+              onClick={() => window.open(`https://wa.me/${CONTACT_INFO.whatsapp}?text=Hello, I need help with my heating system`, '_blank', 'noopener,noreferrer')}
+              className="bg-background/10 hover:bg-background/20 border-primary-foreground/30 text-primary-foreground font-semibold text-base px-8 w-full sm:w-auto backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all hover:scale-105"
+            >
+              <WhatsappLogo size={24} weight="fill" className="mr-2" />
+              WhatsApp Us
+            </Button>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">

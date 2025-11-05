@@ -74,16 +74,22 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
             <a 
               href={`tel:${CONTACT_INFO.phone}`}
               className="hidden md:flex items-center gap-2 text-secondary-foreground hover:text-accent transition-colors"
+              onClick={(e) => e.stopPropagation()}
             >
               <Phone size={20} weight="bold" />
               <span className="font-semibold">07428 693250</span>
             </a>
 
-            <a href={`tel:${CONTACT_INFO.phone}`} className="md:hidden">
-              <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                <Phone size={20} weight="bold" />
-              </Button>
-            </a>
+            <Button 
+              size="sm" 
+              className="md:hidden bg-accent hover:bg-accent/90 text-accent-foreground"
+              onClick={(e) => {
+                e.stopPropagation()
+                window.location.href = `tel:${CONTACT_INFO.phone}`
+              }}
+            >
+              <Phone size={20} weight="bold" />
+            </Button>
 
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild className="lg:hidden">
@@ -110,6 +116,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                     <a 
                       href={`tel:${CONTACT_INFO.phone}`}
                       className="flex items-center gap-2 text-foreground hover:text-accent transition-colors"
+                      onClick={(e) => e.stopPropagation()}
                     >
                       <Phone size={20} weight="bold" />
                       <span className="font-semibold">07428 693250</span>
