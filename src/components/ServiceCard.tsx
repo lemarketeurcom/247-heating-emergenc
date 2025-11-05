@@ -49,12 +49,26 @@ export function ServiceCard({ service, onContactClick }: ServiceCardProps) {
     <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-t-4 border-t-transparent hover:border-t-accent h-full flex flex-col relative overflow-hidden bg-gradient-to-br from-card to-card/50">
       <div className="absolute inset-0 bg-gradient-to-br from-accent/0 via-accent/0 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       
+      {service.image && (
+        <div className="relative h-48 overflow-hidden">
+          <img 
+            src={service.image} 
+            alt={service.title}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
+          <div className="absolute top-4 right-4">
+            {getCategoryBadge()}
+          </div>
+        </div>
+      )}
+      
       <CardHeader className="relative z-10">
-        <div className="flex items-start justify-between mb-4">
+        <div className={`flex items-start ${service.image ? 'justify-start' : 'justify-between'} mb-4`}>
           <div className="w-16 h-16 bg-gradient-to-br from-accent/20 to-accent/10 rounded-xl flex items-center justify-center text-accent group-hover:from-accent group-hover:to-accent/90 group-hover:text-accent-foreground transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-md">
             {getIcon()}
           </div>
-          {getCategoryBadge()}
+          {!service.image && getCategoryBadge()}
         </div>
         <CardTitle className="text-2xl font-bold text-foreground group-hover:text-accent transition-colors">
           {service.title}

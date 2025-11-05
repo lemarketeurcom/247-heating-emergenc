@@ -52,21 +52,31 @@ export function AboutPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
-              {[
-                { icon: <Shield size={32} weight="duotone" />, label: 'Gas Safe Registered', value: '100%' },
-                { icon: <Users size={32} weight="duotone" />, label: 'Qualified Engineers', value: '150+' },
-                { icon: <Clock size={32} weight="duotone" />, label: 'Years Experience', value: '15+' },
-                { icon: <Certificate size={32} weight="duotone" />, label: 'Customer Rating', value: '4.9/5' }
-              ].map((stat, index) => (
-                <Card key={index} className="text-center border-t-4 border-t-accent">
-                  <CardContent className="pt-8 pb-6">
-                    <div className="text-accent mb-3">{stat.icon}</div>
-                    <div className="text-3xl font-bold text-foreground mb-2">{stat.value}</div>
-                    <div className="text-sm text-muted-foreground">{stat.label}</div>
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="space-y-6">
+              <div className="relative overflow-hidden rounded-lg shadow-xl h-64">
+                <img 
+                  src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=85" 
+                  alt="Professional heating engineer at work"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
+              </div>
+              <div className="grid grid-cols-2 gap-6">
+                {[
+                  { icon: <Shield size={32} weight="duotone" />, label: 'Gas Safe Registered', value: '100%' },
+                  { icon: <Users size={32} weight="duotone" />, label: 'Qualified Engineers', value: '150+' },
+                  { icon: <Clock size={32} weight="duotone" />, label: 'Years Experience', value: '15+' },
+                  { icon: <Certificate size={32} weight="duotone" />, label: 'Customer Rating', value: '4.9/5' }
+                ].map((stat, index) => (
+                  <Card key={index} className="text-center border-t-4 border-t-accent">
+                    <CardContent className="pt-8 pb-6">
+                      <div className="text-accent mb-3">{stat.icon}</div>
+                      <div className="text-3xl font-bold text-foreground mb-2">{stat.value}</div>
+                      <div className="text-sm text-muted-foreground">{stat.label}</div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           </div>
         </div>

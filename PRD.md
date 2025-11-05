@@ -34,11 +34,18 @@ A professional emergency heating services portal for 247heating.co.uk that provi
 - **Success criteria**: Contact buttons work on all devices; WhatsApp opens with pre-filled message; animated button grabs attention without being distracting
 
 ### Service Catalog Display
-- **Functionality**: Enhanced comprehensive list of heating services with gradient cards, improved hover effects, and professional imagery
-- **Purpose**: Educate customers about available services and encourage bookings with visually appealing presentation
+- **Functionality**: Enhanced comprehensive list of heating services with gradient cards, improved hover effects, professional imagery from free resources (Unsplash)
+- **Purpose**: Educate customers about available services and encourage bookings with visually appealing presentation using real heating/plumbing images
 - **Trigger**: Navigate to services page or click service category
-- **Progression**: User views enhanced service grid → sees gradient cards with hover animations → reads service details → sees pricing/features → clicks CTA button → contact options appear
-- **Success criteria**: All services displayed with professional styling, gradient backgrounds, enhanced icons, 3D hover effects, clear descriptions, and prominent CTAs
+- **Progression**: User views enhanced service grid → sees gradient cards with heating/boiler images and hover animations → reads service details → sees pricing/features → clicks CTA button → contact options appear
+- **Success criteria**: All services displayed with professional styling, real heating equipment images, gradient backgrounds, enhanced icons, 3D hover effects, clear descriptions, and prominent CTAs
+
+### Visual Content & Imagery
+- **Functionality**: Professional heating and plumbing related images throughout the website using free Unsplash resources
+- **Purpose**: Create visual credibility, showcase professional equipment, and enhance user engagement with relevant imagery
+- **Trigger**: Page loads with optimized images
+- **Progression**: Hero sections display boiler/heating backgrounds → Service cards show equipment images → Gallery sections display professional installations → About page shows engineers at work
+- **Success criteria**: All images load quickly, are relevant to heating/plumbing, properly sized, and enhance rather than distract from content; images from free sources (Unsplash) with proper optimization
 
 ### Multi-Page Navigation
 - **Functionality**: Full website structure with Home, Services, Coverage Areas, About, Contact pages, plus individual city landing pages

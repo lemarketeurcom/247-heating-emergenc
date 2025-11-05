@@ -13,7 +13,8 @@ export const SERVICES: Service[] = [
     description: 'Fast and reliable boiler repair services by Gas Safe registered engineers. We diagnose and fix all boiler issues, from minor faults to major breakdowns.',
     icon: 'wrench',
     features: ['Gas Safe Registered', 'Same Day Service', 'All Makes & Models', '12 Month Guarantee'],
-    category: 'boiler'
+    category: 'boiler',
+    image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80'
   },
   {
     id: 'boiler-installation',
@@ -21,7 +22,8 @@ export const SERVICES: Service[] = [
     description: 'Professional boiler installation with expert advice on the most efficient system for your home. We handle everything from removal to commissioning.',
     icon: 'flame',
     features: ['Free Survey', 'Energy Efficient Models', 'Full Certification', 'Finance Available'],
-    category: 'boiler'
+    category: 'boiler',
+    image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80'
   },
   {
     id: 'boiler-service',
@@ -29,7 +31,8 @@ export const SERVICES: Service[] = [
     description: 'Annual boiler servicing to keep your heating system running efficiently and safely. Essential for warranty and insurance requirements.',
     icon: 'check-circle',
     features: ['Gas Safety Certificate', 'Efficiency Check', 'Parts Inspection', 'Service Report'],
-    category: 'boiler'
+    category: 'boiler',
+    image: 'https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=600&q=80'
   },
   {
     id: 'emergency-heating',
@@ -37,7 +40,8 @@ export const SERVICES: Service[] = [
     description: '24/7 emergency heating repair service available throughout the UK. No heating? No hot water? We respond rapidly to get your system working again.',
     icon: 'lightning',
     features: ['24/7 Availability', 'Rapid Response', 'No Call Out Charge', 'Same Day Repairs'],
-    category: 'emergency'
+    category: 'emergency',
+    image: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=600&q=80'
   },
   {
     id: 'central-heating',
@@ -45,7 +49,8 @@ export const SERVICES: Service[] = [
     description: 'Complete central heating system design and installation. From radiators to underfloor heating, we create comfortable, efficient heating solutions.',
     icon: 'flame',
     features: ['Bespoke Design', 'Energy Efficient', 'Smart Controls', 'Full Installation'],
-    category: 'heating'
+    category: 'heating',
+    image: 'https://images.unsplash.com/photo-1635863138275-d9b33299680b?w=600&q=80'
   },
   {
     id: 'power-flush',
@@ -69,7 +74,8 @@ export const SERVICES: Service[] = [
     description: 'Round-the-clock emergency plumbing services for leaks, burst pipes, and drainage issues. Fast response to minimize water damage.',
     icon: 'lightning',
     features: ['24/7 Service', 'Leak Detection', 'Burst Pipes', 'Fast Response'],
-    category: 'emergency'
+    category: 'emergency',
+    image: 'https://images.unsplash.com/photo-1590402494682-cd3fb53b1f70?w=600&q=80'
   },
   {
     id: 'bathroom-plumbing',

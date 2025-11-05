@@ -198,9 +198,24 @@ export function ContactPage({ onRequestQuote }: ContactPageProps) {
 
       <section className="py-16 md:py-20 bg-muted">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Emergency Heating Service
-          </h2>
+          <div className="relative overflow-hidden rounded-xl shadow-2xl mb-8 h-64">
+            <img 
+              src="https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=1200&q=85" 
+              alt="Emergency heating service"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/60 to-primary/30" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-primary-foreground text-center">
+                <h2 className="text-3xl md:text-4xl font-bold mb-2">
+                  Emergency Heating Service
+                </h2>
+                <p className="text-xl text-primary-foreground/90">
+                  Available 24/7 for urgent heating repairs
+                </p>
+              </div>
+            </div>
+          </div>
           <p className="text-xl text-muted-foreground mb-8">
             Heating broken down? No hot water? We're here to help 24/7
           </p>

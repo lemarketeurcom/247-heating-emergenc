@@ -80,30 +80,73 @@ export function HomePage({ onPostcodeSubmit, onContactClick }: HomePageProps) {
               {
                 icon: <Flame size={48} weight="duotone" />,
                 title: 'Heat Pump Installation',
-                description: 'Upgrade to energy-efficient heat pumps. Our experts handle complete installation with minimal disruption to your home.'
+                description: 'Upgrade to energy-efficient heat pumps. Our experts handle complete installation with minimal disruption to your home.',
+                image: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=600&q=80'
               },
               {
                 icon: <Wrench size={48} weight="duotone" />,
                 title: 'Boiler Repairs',
-                description: 'Fast, reliable boiler repairs by Gas Safe engineers. We fix all makes and models with same-day service available.'
+                description: 'Fast, reliable boiler repairs by Gas Safe engineers. We fix all makes and models with same-day service available.',
+                image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80'
               },
               {
                 icon: <Gauge size={48} weight="duotone" />,
                 title: 'System Servicing',
-                description: 'Keep your heating system running efficiently with annual servicing. Includes safety checks and performance optimization.'
+                description: 'Keep your heating system running efficiently with annual servicing. Includes safety checks and performance optimization.',
+                image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80'
               }
             ].map((item, index) => (
-              <Card key={index} className="border-2 hover:border-accent transition-colors">
-                <CardHeader>
-                  <div className="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center text-accent mb-4">
+              <Card key={index} className="border-2 hover:border-accent transition-all duration-300 overflow-hidden group">
+                <div className="relative h-48 overflow-hidden">
+                  <img 
+                    src={item.image} 
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/50 to-transparent" />
+                  <div className="absolute bottom-4 left-4 w-16 h-16 bg-accent/90 rounded-lg flex items-center justify-center text-accent-foreground shadow-xl">
                     {item.icon}
                   </div>
+                </div>
+                <CardHeader>
                   <CardTitle className="text-2xl">{item.title}</CardTitle>
                   <CardDescription className="text-base leading-relaxed mt-2">
                     {item.description}
                   </CardDescription>
                 </CardHeader>
               </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-primary/5">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <Badge className="mb-4 text-base px-4 py-1.5">Professional Equipment & Expertise</Badge>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Modern Tools & Techniques
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              We use the latest diagnostic equipment and industry-leading practices to deliver exceptional results
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+            {[
+              { src: 'https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=400&q=80', alt: 'Modern boiler installation' },
+              { src: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&q=80', alt: 'Heating system repair' },
+              { src: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=80', alt: 'Boiler maintenance' },
+              { src: 'https://images.unsplash.com/photo-1590402494682-cd3fb53b1f70?w=400&q=80', alt: 'Plumbing tools' }
+            ].map((img, index) => (
+              <div key={index} className="relative overflow-hidden rounded-lg group cursor-pointer h-48 md:h-64">
+                <img 
+                  src={img.src} 
+                  alt={img.alt}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+              </div>
             ))}
           </div>
         </div>

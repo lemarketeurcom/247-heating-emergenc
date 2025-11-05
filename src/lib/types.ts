@@ -5,6 +5,7 @@ export interface Service {
   icon: string
   features: string[]
   category: 'boiler' | 'heating' | 'plumbing' | 'emergency'
+  image?: string
 }
 
 export interface ContactInfo {

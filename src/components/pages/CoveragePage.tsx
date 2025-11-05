@@ -12,8 +12,10 @@ interface CoveragePageProps {
 export function CoveragePage({ onNavigate }: CoveragePageProps) {
   return (
     <div>
-      <div className="bg-gradient-to-br from-primary via-primary to-secondary text-primary-foreground py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div className="relative bg-gradient-to-br from-primary via-primary to-secondary text-primary-foreground py-16 md:py-20 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1920&q=85')] bg-cover bg-center opacity-10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/90 to-secondary/95" />
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <Badge className="mb-4 bg-accent text-accent-foreground text-base px-4 py-1.5">
               <MapPin size={16} weight="fill" className="mr-1" />
