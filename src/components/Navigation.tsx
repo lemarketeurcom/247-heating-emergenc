@@ -20,6 +20,15 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
     { id: 'contact', label: 'Contact' }
   ]
 
+  const getActivePage = () => {
+    if (currentPage.startsWith('city/')) {
+      return 'coverage'
+    }
+    return currentPage
+  }
+
+  const activePage = getActivePage()
+
   const handleNavClick = (page: string) => {
     onNavigate(page)
     setMobileMenuOpen(false)
@@ -48,14 +57,14 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
                 className={`text-sm font-medium transition-colors relative group ${
-                  currentPage === item.id
+                  activePage === item.id
                     ? 'text-accent'
                     : 'text-secondary-foreground hover:text-accent'
                 }`}
               >
                 {item.label}
                 <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full ${
-                  currentPage === item.id ? 'w-full' : ''
+                  activePage === item.id ? 'w-full' : ''
                 }`} />
               </button>
             ))}
@@ -89,7 +98,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
                       key={item.id}
                       onClick={() => handleNavClick(item.id)}
                       className={`text-left text-lg font-medium transition-colors ${
-                        currentPage === item.id
+                        activePage === item.id
                           ? 'text-accent'
                           : 'text-foreground hover:text-accent'
                       }`}

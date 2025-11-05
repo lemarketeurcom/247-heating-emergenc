@@ -1,10 +1,15 @@
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { MapPin, CheckCircle, Phone } from '@phosphor-icons/react'
+import { MapPin, CheckCircle, Phone, ArrowRight } from '@phosphor-icons/react'
 import { COVERAGE_AREAS, CONTACT_INFO } from '@/lib/constants'
+import { getCityByName } from '@/lib/city-content'
 
-export function CoveragePage() {
+interface CoveragePageProps {
+  onNavigate: (page: string) => void
+}
+
+export function CoveragePage({ onNavigate }: CoveragePageProps) {
   return (
     <div>
       <div className="bg-gradient-to-br from-primary via-primary to-secondary text-primary-foreground py-16 md:py-20">
@@ -37,14 +42,32 @@ export function CoveragePage() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
-            {COVERAGE_AREAS.map((area) => (
-              <Card key={area} className="hover:shadow-lg transition-shadow border-l-4 border-l-accent">
-                <CardContent className="p-4 flex items-center gap-3">
-                  <CheckCircle size={24} weight="fill" className="text-accent flex-shrink-0" />
-                  <span className="font-semibold text-foreground">{area}</span>
-                </CardContent>
-              </Card>
-            ))}
+            {COVERAGE_AREAS.map((area) => {
+              const cityContent = getCityByName(area)
+              const citySlug = cityContent?.slug
+              
+              return (
+                <Card 
+                  key={area} 
+                  className={`hover:shadow-lg transition-all border-l-4 border-l-accent ${citySlug ? 'cursor-pointer hover:scale-105' : ''}`}
+                  onClick={() => {
+                    if (citySlug) {
+                      onNavigate(`city/${citySlug}`)
+                    }
+                  }}
+                >
+                  <CardContent className="p-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 flex-1">
+                      <CheckCircle size={24} weight="fill" className="text-accent flex-shrink-0" />
+                      <span className="font-semibold text-foreground">{area}</span>
+                    </div>
+                    {citySlug && (
+                      <ArrowRight size={20} className="text-accent flex-shrink-0" />
+                    )}
+                  </CardContent>
+                </Card>
+              )
+            })}
           </div>
 
           <Card className="bg-muted border-accent/20">

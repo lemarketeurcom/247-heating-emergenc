@@ -41,11 +41,24 @@ A professional emergency heating services portal for 247heating.co.uk that provi
 - **Success criteria**: All services displayed with professional styling, gradient backgrounds, enhanced icons, 3D hover effects, clear descriptions, and prominent CTAs
 
 ### Multi-Page Navigation
-- **Functionality**: Full website structure with Home, Services, Coverage Areas, About, Contact pages
-- **Purpose**: Provide comprehensive information architecture for SEO and user experience
-- **Trigger**: Click navigation menu items
-- **Progression**: User clicks nav item → smooth transition → page loads with relevant content → maintains postcode context if entered
-- **Success criteria**: All pages accessible, mobile-responsive navigation, clear active states
+- **Functionality**: Full website structure with Home, Services, Coverage Areas, About, Contact pages, plus individual city landing pages
+- **Purpose**: Provide comprehensive information architecture for SEO and user experience with targeted local content
+- **Trigger**: Click navigation menu items or city names on Coverage Areas page
+- **Progression**: User clicks nav item → smooth transition → page loads with relevant content → maintains postcode context if entered; clicking city name → navigates to dedicated city page with local content
+- **Success criteria**: All pages accessible, mobile-responsive navigation, clear active states, city pages display unique content
+
+### City Landing Pages
+- **Functionality**: Individual SEO-optimized pages for major UK cities with unique, human-written content
+- **Purpose**: Improve local SEO rankings and provide city-specific information to encourage service usage
+- **Trigger**: User clicks on a city name from Coverage Areas page
+- **Progression**: User views coverage areas → clicks city name → navigates to /emergency-boiler-repair-{city} → sees city-specific content → prominent call-to-action buttons → initiates phone call
+- **Success criteria**: 
+  - Each city page has unique, engaging content (100% original, AI-undetectable writing)
+  - SEO-friendly URLs following pattern /emergency-boiler-repair-{city-name}
+  - Content includes local knowledge, common problems, testimonials, and clear CTAs
+  - "Get Service" buttons directly call phone number instead of showing forms
+  - All 20 major cities have dedicated pages (London, Manchester, Birmingham, Leeds, Liverpool, Sheffield, Bristol, Newcastle, Nottingham, Leicester, Coventry, Bradford, Cardiff, Belfast, Edinburgh, Glasgow, Southampton, Portsmouth, Reading, Oxford)
+  - Mobile-responsive with fast load times
 
 ### Contact Form
 - **Functionality**: Structured form for service inquiries with validation

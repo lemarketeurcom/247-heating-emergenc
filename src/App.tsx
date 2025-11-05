@@ -9,6 +9,7 @@ import { ServicesPage } from '@/components/pages/ServicesPage'
 import { CoveragePage } from '@/components/pages/CoveragePage'
 import { AboutPage } from '@/components/pages/AboutPage'
 import { ContactPage } from '@/components/pages/ContactPage'
+import { CityPage } from '@/components/pages/CityPage'
 import { useKV } from '@github/spark/hooks'
 
 function App() {
@@ -38,6 +39,11 @@ function App() {
   }
 
   const renderPage = () => {
+    if (page.startsWith('city/')) {
+      const citySlug = page.replace('city/', '')
+      return <CityPage citySlug={citySlug} />
+    }
+
     switch (page) {
       case 'home':
         return (
@@ -54,7 +60,7 @@ function App() {
           />
         )
       case 'coverage':
-        return <CoveragePage />
+        return <CoveragePage onNavigate={handleNavigate} />
       case 'about':
         return <AboutPage />
       case 'contact':
