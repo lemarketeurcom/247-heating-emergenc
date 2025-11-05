@@ -118,25 +118,30 @@ Animations should be purposeful and restrained, emphasizing professionalism whil
 ## Component Selection
 
 - **Components**:
-  - **Button**: Primary CTAs (Call Now, WhatsApp, Get Quote) with orange accent; animated call button with pulse effect and glow
-  - **Input**: Postcode checker with large, prominent styling; form fields with floating labels and inline validation
-  - **Card**: Enhanced service offerings with gradient backgrounds, image overlays, title, description, and CTA; coverage area cards
+  - **Button**: Primary CTAs (Call Now, WhatsApp, Submit Quote) with orange accent color
+  - **Input**: Postcode checker with large, prominent styling; quote form fields with labels and validation
+  - **Select**: Service type dropdown in quote form with predefined options
+  - **Textarea**: Multi-line message field for additional details in quote form
+  - **Label**: Clear field labels for all form inputs with proper accessibility
+  - **Card**: Enhanced service offerings with gradient backgrounds, icons, title, description, and CTA; feature cards with benefits
   - **Dialog**: Mobile navigation overlay; contact form modal
-  - **Separator**: Between service sections and footer segments
-  - **Badge**: "24/7 Available", "Gas Safe Registered", "Emergency Service" indicators with shadows
-  - **Accordion**: FAQ section with common heating service questions
-  - **Tabs**: Service category filtering (Boilers, Heating, Plumbing, Emergency)
-  - **Form**: Quote request with react-hook-form validation
+  - **Separator**: Visual dividers between sections and content blocks
+  - **Badge**: "24/7 Available", "Gas Safe Registered", section identifiers throughout homepage
+  - **Accordion**: FAQ section with expandable questions and answers
+  - **Form**: Complete quote request form with name, email, phone, postcode, service selection, and message fields
 
 - **Customizations**:
-  - Hero section with Unsplash heating/plumbing background image overlay
-  - Animated call-to-action button with pulse, bounce, and glow effects on services page
+  - Hero section with Unsplash heating/plumbing background image overlay and gradient
   - Hero postcode input with custom large sizing and integrated button with enhanced shadows
   - Emergency contact sticky footer on mobile with dual-action buttons
   - Service cards with gradient backgrounds, 3D hover elevation, scale transforms, and orange accent border
   - Enhanced card icons with size increase and rotation on hover
   - Custom navigation with logo and prominent phone number in header
   - Coverage area map-style grid showing UK regions
+  - Inline quote form embedded directly on homepage with all fields visible
+  - Benefits section with dual-column checklist layout
+  - Trained engineers feature cards grid with certifications
+  - Statistics bar with key metrics (Gas Safe, 24/7, Experience, Guarantee)
 
 - **States**:
   - Buttons: Default (solid orange), Hover (deeper orange with lift and scale), Active (pressed state), Focus (blue ring), Loading (spinner for form submissions)
