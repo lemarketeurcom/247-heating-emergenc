@@ -81,19 +81,19 @@ export function HomePage({ onPostcodeSubmit, onContactClick }: HomePageProps) {
                 icon: <Flame size={48} weight="duotone" />,
                 title: 'Heat Pump Installation',
                 description: 'Upgrade to energy-efficient heat pumps. Our experts handle complete installation with minimal disruption to your home.',
-                image: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=600&q=80'
+                image: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=800&h=600&fit=crop&q=85'
               },
               {
                 icon: <Wrench size={48} weight="duotone" />,
                 title: 'Boiler Repairs',
                 description: 'Fast, reliable boiler repairs by Gas Safe engineers. We fix all makes and models with same-day service available.',
-                image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80'
+                image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop&q=85'
               },
               {
                 icon: <Gauge size={48} weight="duotone" />,
                 title: 'System Servicing',
                 description: 'Keep your heating system running efficiently with annual servicing. Includes safety checks and performance optimization.',
-                image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80'
+                image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=600&fit=crop&q=85'
               }
             ].map((item, index) => (
               <Card key={index} className="border-2 hover:border-accent transition-all duration-300 overflow-hidden group">
@@ -134,10 +134,10 @@ export function HomePage({ onPostcodeSubmit, onContactClick }: HomePageProps) {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
             {[
-              { src: 'https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=400&q=80', alt: 'Modern boiler installation' },
-              { src: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&q=80', alt: 'Heating system repair' },
-              { src: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=80', alt: 'Boiler maintenance' },
-              { src: 'https://images.unsplash.com/photo-1590402494682-cd3fb53b1f70?w=400&q=80', alt: 'Plumbing tools' }
+              { src: 'https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=800&h=600&fit=crop&q=85', alt: 'Modern boiler installation' },
+              { src: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=600&fit=crop&q=85', alt: 'Heating system repair' },
+              { src: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop&q=85', alt: 'Boiler maintenance' },
+              { src: 'https://images.unsplash.com/photo-1590402494682-cd3fb53b1f70?w=800&h=600&fit=crop&q=85', alt: 'Plumbing tools' }
             ].map((img, index) => (
               <div key={index} className="relative overflow-hidden rounded-lg group cursor-pointer h-48 md:h-64">
                 <img 

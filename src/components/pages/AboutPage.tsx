@@ -55,7 +55,7 @@ export function AboutPage() {
             <div className="space-y-6">
               <div className="relative overflow-hidden rounded-lg shadow-xl h-64">
                 <img 
-                  src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=85" 
+                  src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop&q=85" 
                   alt="Professional heating engineer at work"
                   className="w-full h-full object-cover"
                 />

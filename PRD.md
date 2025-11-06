@@ -41,11 +41,26 @@ A professional emergency heating services portal for 247heating.co.uk that provi
 - **Success criteria**: All services displayed with professional styling, real heating equipment images, gradient backgrounds, enhanced icons, 3D hover effects, clear descriptions, and prominent CTAs
 
 ### Visual Content & Imagery
-- **Functionality**: Professional heating and plumbing related images throughout the website using free Unsplash resources
-- **Purpose**: Create visual credibility, showcase professional equipment, and enhance user engagement with relevant imagery
-- **Trigger**: Page loads with optimized images
+- **Functionality**: Professional heating and plumbing related images throughout the website using free Unsplash resources with optimized parameters (w=800, h=600, fit=crop, q=85)
+- **Purpose**: Create visual credibility, showcase professional equipment, and enhance user engagement with relevant imagery while maintaining fast load times
+- **Trigger**: Page loads with optimized images from Unsplash CDN
 - **Progression**: Hero sections display boiler/heating backgrounds → Service cards show equipment images → Gallery sections display professional installations → About page shows engineers at work
-- **Success criteria**: All images load quickly, are relevant to heating/plumbing, properly sized, and enhance rather than distract from content; images from free sources (Unsplash) with proper optimization
+- **Success criteria**: All images load quickly from Unsplash CDN, are relevant to heating/plumbing, properly sized (800x600px), high quality (q=85), and enhance rather than distract from content
+
+**Image Sources Used** (All from Unsplash - Free to use):
+- Hero Background: Modern boiler installation (photo-1621905252507-b35492cc74b4)
+- Boiler Repair: Professional boiler work (photo-1621905252507-b35492cc74b4)
+- Boiler Installation: Heating system components (photo-1581578731548-c64695cc6952)
+- Boiler Service: New boiler installation (photo-1607400201889-565b1ee75f8e)
+- Emergency Heating: Residential heating system (photo-1635863138275-d9b33299680b)
+- Central Heating: Heat pump exterior (photo-1633356122102-3fe601e05bd2)
+- Power Flush: Industrial heating equipment (photo-1504328345606-18bbc8c9d7d1)
+- Radiator Repair: Close-up radiator detail (photo-1558618666-fcd25c85cd64)
+- Emergency Plumbing: Plumbing tools and equipment (photo-1590402494682-cd3fb53b1f70)
+- Bathroom Plumbing: Modern bathroom fixtures (photo-1620626011761-996317b8d101)
+- Gas Safety: Pressure gauge inspection (photo-1581092160562-40aa08e78837)
+- Smart Heating: Digital thermostat control (photo-1558002038-1055907df827)
+- Commercial Heating: Office/commercial setting (photo-1497366811353-6870744d04b2)
 
 ### Multi-Page Navigation
 - **Functionality**: Full website structure with Home, Services, Coverage Areas, About, Contact pages, plus individual city landing pages
