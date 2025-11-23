@@ -53,13 +53,26 @@ export function AboutPage() {
             </div>
 
             <div className="space-y-6">
-              <div className="relative overflow-hidden rounded-lg shadow-xl h-64">
-                <img 
-                  src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop&q=85" 
-                  alt="Professional heating engineer at work"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
+              <div className="relative overflow-hidden rounded-lg shadow-xl h-64 bg-gradient-to-br from-blue-600/30 via-blue-500/20 to-cyan-500/10">
+                <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="about-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+                      <circle cx="30" cy="30" r="2.5" fill="currentColor" className="text-blue-700" opacity="0.4" />
+                      <circle cx="10" cy="50" r="1.5" fill="currentColor" className="text-blue-600" opacity="0.3" />
+                      <circle cx="50" cy="10" r="1.5" fill="currentColor" className="text-cyan-600" opacity="0.3" />
+                      <path d="M 20 20 L 40 40" stroke="currentColor" strokeWidth="0.5" opacity="0.2" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#about-pattern)" />
+                </svg>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Shield size={120} weight="duotone" className="text-blue-600/40" />
+                </div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="bg-background/90 backdrop-blur-sm rounded-lg p-4 text-center">
+                    <p className="text-sm font-semibold text-foreground">Professional heating engineer</p>
+                  </div>
+                </div>
               </div>
               <div className="grid grid-cols-2 gap-6">
                 {[

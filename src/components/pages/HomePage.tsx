@@ -81,30 +81,39 @@ export function HomePage({ onPostcodeSubmit, onContactClick }: HomePageProps) {
                 icon: <Flame size={48} weight="duotone" />,
                 title: 'Heat Pump Installation',
                 description: 'Upgrade to energy-efficient heat pumps. Our experts handle complete installation with minimal disruption to your home.',
-                image: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=800&h=600&fit=crop&q=85'
+                gradient: 'from-orange-500/20 via-red-500/10 to-yellow-500/5',
+                bgColor: 'bg-orange-500/10'
               },
               {
                 icon: <Wrench size={48} weight="duotone" />,
                 title: 'Boiler Repairs',
                 description: 'Fast, reliable boiler repairs by Gas Safe engineers. We fix all makes and models with same-day service available.',
-                image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop&q=85'
+                gradient: 'from-blue-500/20 via-cyan-500/10 to-blue-500/5',
+                bgColor: 'bg-blue-500/10'
               },
               {
                 icon: <Gauge size={48} weight="duotone" />,
                 title: 'System Servicing',
                 description: 'Keep your heating system running efficiently with annual servicing. Includes safety checks and performance optimization.',
-                image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=600&fit=crop&q=85'
+                gradient: 'from-green-500/20 via-emerald-500/10 to-teal-500/5',
+                bgColor: 'bg-green-500/10'
               }
             ].map((item, index) => (
               <Card key={index} className="border-2 hover:border-accent transition-all duration-300 overflow-hidden group">
-                <div className="relative h-48 overflow-hidden">
-                  <img 
-                    src={item.image} 
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
+                <div className={`relative h-48 overflow-hidden bg-gradient-to-br ${item.gradient}`}>
+                  <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <pattern id={`service-pattern-${index}`} x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <circle cx="30" cy="30" r="2" fill="currentColor" opacity="0.3" />
+                        <circle cx="15" cy="45" r="1.5" fill="currentColor" opacity="0.2" />
+                        <circle cx="45" cy="15" r="1.5" fill="currentColor" opacity="0.2" />
+                        <path d="M 20 20 L 40 40" stroke="currentColor" strokeWidth="0.5" opacity="0.1" />
+                      </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill={`url(#service-pattern-${index})`} />
+                  </svg>
                   <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/50 to-transparent" />
-                  <div className="absolute bottom-4 left-4 w-16 h-16 bg-accent/90 rounded-lg flex items-center justify-center text-accent-foreground shadow-xl">
+                  <div className="absolute bottom-4 left-4 w-16 h-16 bg-accent/90 rounded-lg flex items-center justify-center text-accent-foreground shadow-xl group-hover:scale-110 transition-transform">
                     {item.icon}
                   </div>
                 </div>
@@ -134,18 +143,47 @@ export function HomePage({ onPostcodeSubmit, onContactClick }: HomePageProps) {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
             {[
-              { src: 'https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=800&h=600&fit=crop&q=85', alt: 'Modern boiler installation' },
-              { src: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=600&fit=crop&q=85', alt: 'Heating system repair' },
-              { src: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop&q=85', alt: 'Boiler maintenance' },
-              { src: 'https://images.unsplash.com/photo-1590402494682-cd3fb53b1f70?w=800&h=600&fit=crop&q=85', alt: 'Plumbing tools' }
-            ].map((img, index) => (
-              <div key={index} className="relative overflow-hidden rounded-lg group cursor-pointer h-48 md:h-64">
-                <img 
-                  src={img.src} 
-                  alt={img.alt}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+              { 
+                title: 'Modern boiler installation',
+                gradient: 'from-blue-600/30 via-blue-500/20 to-blue-400/10',
+                icon: <Flame size={48} weight="duotone" className="text-blue-600" />
+              },
+              { 
+                title: 'Heating system repair',
+                gradient: 'from-orange-600/30 via-orange-500/20 to-orange-400/10',
+                icon: <Wrench size={48} weight="duotone" className="text-orange-600" />
+              },
+              { 
+                title: 'Boiler maintenance',
+                gradient: 'from-green-600/30 via-green-500/20 to-green-400/10',
+                icon: <Gauge size={48} weight="duotone" className="text-green-600" />
+              },
+              { 
+                title: 'Professional tools',
+                gradient: 'from-purple-600/30 via-purple-500/20 to-purple-400/10',
+                icon: <Certificate size={48} weight="duotone" className="text-purple-600" />
+              }
+            ].map((item, index) => (
+              <div key={index} className={`relative overflow-hidden rounded-lg group cursor-pointer h-48 md:h-64 bg-gradient-to-br ${item.gradient}`}>
+                <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id={`equipment-pattern-${index}`} x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+                      <circle cx="25" cy="25" r="2" fill="currentColor" opacity="0.4" />
+                      <circle cx="10" cy="40" r="1" fill="currentColor" opacity="0.3" />
+                      <circle cx="40" cy="10" r="1" fill="currentColor" opacity="0.3" />
+                      <line x1="15" y1="15" x2="35" y2="35" stroke="currentColor" strokeWidth="0.5" opacity="0.2" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill={`url(#equipment-pattern-${index})`} />
+                </svg>
+                <div className="absolute inset-0 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                  {item.icon}
+                </div>
+                <div className="absolute bottom-4 left-4 right-4 text-center">
+                  <div className="text-sm font-medium text-foreground/80 bg-background/80 backdrop-blur-sm rounded-md px-3 py-2">
+                    {item.title}
+                  </div>
+                </div>
               </div>
             ))}
           </div>

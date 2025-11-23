@@ -49,26 +49,30 @@ export function ServiceCard({ service, onContactClick }: ServiceCardProps) {
     <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-t-4 border-t-transparent hover:border-t-accent h-full flex flex-col relative overflow-hidden bg-gradient-to-br from-card to-card/50">
       <div className="absolute inset-0 bg-gradient-to-br from-accent/0 via-accent/0 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       
-      {service.image && (
-        <div className="relative h-48 overflow-hidden">
-          <img 
-            src={service.image} 
-            alt={service.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
-          <div className="absolute top-4 right-4">
-            {getCategoryBadge()}
-          </div>
+      <div className="relative h-32 overflow-hidden bg-gradient-to-br from-accent/10 via-accent/5 to-transparent">
+        <svg className="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id={`pattern-${service.id}`} x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+              <circle cx="20" cy="20" r="1.5" fill="currentColor" className="text-accent" opacity="0.3" />
+              <circle cx="10" cy="30" r="1" fill="currentColor" className="text-accent" opacity="0.2" />
+              <circle cx="30" cy="10" r="1" fill="currentColor" className="text-accent" opacity="0.2" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#pattern-${service.id})`} />
+        </svg>
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/80 to-transparent" />
+        <div className="absolute top-4 right-4">
+          {getCategoryBadge()}
         </div>
-      )}
-      
-      <CardHeader className="relative z-10">
-        <div className={`flex items-start ${service.image ? 'justify-start' : 'justify-between'} mb-4`}>
-          <div className="w-16 h-16 bg-gradient-to-br from-accent/20 to-accent/10 rounded-xl flex items-center justify-center text-accent group-hover:from-accent group-hover:to-accent/90 group-hover:text-accent-foreground transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-md">
+        <div className="absolute bottom-4 left-6 w-20 h-20 bg-gradient-to-br from-accent/30 to-accent/10 rounded-2xl flex items-center justify-center text-accent group-hover:from-accent group-hover:to-accent/90 group-hover:text-accent-foreground transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg">
+          <div className="scale-125">
             {getIcon()}
           </div>
-          {!service.image && getCategoryBadge()}
+        </div>
+      </div>
+      
+      <CardHeader className="relative z-10 pt-8">
+        <div className="flex items-start justify-between mb-4">
         </div>
         <CardTitle className="text-2xl font-bold text-foreground group-hover:text-accent transition-colors">
           {service.title}

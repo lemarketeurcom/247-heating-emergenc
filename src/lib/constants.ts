@@ -13,8 +13,7 @@ export const SERVICES: Service[] = [
     description: 'Fast and reliable boiler repair services by Gas Safe registered engineers. We diagnose and fix all boiler issues, from minor faults to major breakdowns.',
     icon: 'wrench',
     features: ['Gas Safe Registered', 'Same Day Service', 'All Makes & Models', '12 Month Guarantee'],
-    category: 'boiler',
-    image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=600&fit=crop&q=85'
+    category: 'boiler'
   },
   {
     id: 'boiler-installation',
@@ -22,8 +21,7 @@ export const SERVICES: Service[] = [
     description: 'Professional boiler installation with expert advice on the most efficient system for your home. We handle everything from removal to commissioning.',
     icon: 'flame',
     features: ['Free Survey', 'Energy Efficient Models', 'Full Certification', 'Finance Available'],
-    category: 'boiler',
-    image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=600&fit=crop&q=85'
+    category: 'boiler'
   },
   {
     id: 'boiler-service',
@@ -31,8 +29,7 @@ export const SERVICES: Service[] = [
     description: 'Annual boiler servicing to keep your heating system running efficiently and safely. Essential for warranty and insurance requirements.',
     icon: 'check-circle',
     features: ['Gas Safety Certificate', 'Efficiency Check', 'Parts Inspection', 'Service Report'],
-    category: 'boiler',
-    image: 'https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=800&h=600&fit=crop&q=85'
+    category: 'boiler'
   },
   {
     id: 'emergency-heating',
@@ -40,8 +37,7 @@ export const SERVICES: Service[] = [
     description: '24/7 emergency heating repair service available throughout the UK. No heating? No hot water? We respond rapidly to get your system working again.',
     icon: 'lightning',
     features: ['24/7 Availability', 'Rapid Response', 'No Call Out Charge', 'Same Day Repairs'],
-    category: 'emergency',
-    image: 'https://images.unsplash.com/photo-1635863138275-d9b33299680b?w=800&h=600&fit=crop&q=85'
+    category: 'emergency'
   },
   {
     id: 'central-heating',
@@ -49,8 +45,7 @@ export const SERVICES: Service[] = [
     description: 'Complete central heating system design and installation. From radiators to underfloor heating, we create comfortable, efficient heating solutions.',
     icon: 'flame',
     features: ['Bespoke Design', 'Energy Efficient', 'Smart Controls', 'Full Installation'],
-    category: 'heating',
-    image: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=800&h=600&fit=crop&q=85'
+    category: 'heating'
   },
   {
     id: 'power-flush',
@@ -58,8 +53,7 @@ export const SERVICES: Service[] = [
     description: 'Professional power flushing service to remove sludge and debris from your heating system, improving efficiency and extending boiler life.',
     icon: 'wrench',
     features: ['Improved Efficiency', 'Extends System Life', 'Chemical Cleaning', 'Filter Installation'],
-    category: 'heating',
-    image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&h=600&fit=crop&q=85'
+    category: 'heating'
   },
   {
     id: 'radiator-repair',
@@ -67,8 +61,7 @@ export const SERVICES: Service[] = [
     description: 'Radiator repairs, replacements, and upgrades. We fix leaks, cold spots, and install new radiators to ensure even heating throughout your property.',
     icon: 'wrench',
     features: ['All Radiator Types', 'Quick Installation', 'Leak Repairs', 'Thermostatic Valves'],
-    category: 'heating',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop&q=85'
+    category: 'heating'
   },
   {
     id: 'plumbing-emergency',
@@ -76,8 +69,7 @@ export const SERVICES: Service[] = [
     description: 'Round-the-clock emergency plumbing services for leaks, burst pipes, and drainage issues. Fast response to minimize water damage.',
     icon: 'lightning',
     features: ['24/7 Service', 'Leak Detection', 'Burst Pipes', 'Fast Response'],
-    category: 'emergency',
-    image: 'https://images.unsplash.com/photo-1590402494682-cd3fb53b1f70?w=800&h=600&fit=crop&q=85'
+    category: 'emergency'
   },
   {
     id: 'bathroom-plumbing',
@@ -85,8 +77,7 @@ export const SERVICES: Service[] = [
     description: 'Complete bathroom plumbing installation and repairs. From showers and taps to full bathroom renovations with quality fixtures.',
     icon: 'wrench',
     features: ['Full Installations', 'Quality Fixtures', 'Leak Repairs', 'Shower Installation'],
-    category: 'plumbing',
-    image: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800&h=600&fit=crop&q=85'
+    category: 'plumbing'
   },
   {
     id: 'gas-safety',
@@ -94,8 +85,7 @@ export const SERVICES: Service[] = [
     description: 'Landlord gas safety certificates and homeowner gas safety checks. Comprehensive inspection by qualified Gas Safe engineers.',
     icon: 'check-circle',
     features: ['Legal Compliance', 'Gas Safe Registered', 'Full Inspection', 'Same Day Certificates'],
-    category: 'boiler',
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&h=600&fit=crop&q=85'
+    category: 'boiler'
   },
   {
     id: 'smart-heating',
@@ -103,8 +93,7 @@ export const SERVICES: Service[] = [
     description: 'Installation of smart thermostats and heating controls for maximum comfort and energy savings. Control your heating from anywhere.',
     icon: 'flame',
     features: ['App Control', 'Energy Savings', 'Voice Assistant Compatible', 'Zone Control'],
-    category: 'heating',
-    image: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=800&h=600&fit=crop&q=85'
+    category: 'heating'
   },
   {
     id: 'commercial-heating',
@@ -112,8 +101,7 @@ export const SERVICES: Service[] = [
     description: 'Comprehensive heating solutions for commercial properties. Maintenance contracts, emergency repairs, and system installations.',
     icon: 'flame',
     features: ['Maintenance Contracts', 'Priority Response', 'Minimal Disruption', 'All Property Types'],
-    category: 'heating',
-    image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&h=600&fit=crop&q=85'
+    category: 'heating'
   }
 ]
 

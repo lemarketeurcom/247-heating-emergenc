@@ -33,8 +33,19 @@ export function ServicesPage({ postcode, onContactClick }: ServicesPageProps) {
   return (
     <div>
       <div className="relative bg-gradient-to-br from-primary via-primary to-secondary text-primary-foreground py-16 md:py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1920&h=1080&fit=crop&q=85')] bg-cover bg-center opacity-15" />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/90 to-secondary/95" />
+        <div className="absolute inset-0">
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="services-grid" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+                <circle cx="40" cy="40" r="2" fill="rgba(255,255,255,0.08)" />
+                <circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.05)" />
+                <circle cx="70" cy="70" r="1" fill="rgba(255,255,255,0.05)" />
+                <path d="M 30 30 Q 40 40 50 50" stroke="rgba(255,255,255,0.03)" strokeWidth="1" fill="none" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#services-grid)" />
+          </svg>
+        </div>
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             {postcode && (

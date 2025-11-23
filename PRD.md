@@ -34,33 +34,25 @@ A professional emergency heating services portal for 247heating.co.uk that provi
 - **Success criteria**: Contact buttons work on all devices; WhatsApp opens with pre-filled message; animated button grabs attention without being distracting
 
 ### Service Catalog Display
-- **Functionality**: Enhanced comprehensive list of heating services with gradient cards, improved hover effects, professional imagery from free resources (Unsplash)
-- **Purpose**: Educate customers about available services and encourage bookings with visually appealing presentation using real heating/plumbing images
+- **Functionality**: Enhanced comprehensive list of heating services with gradient cards, improved hover effects, and decorative SVG patterns and iconography
+- **Purpose**: Educate customers about available services and encourage bookings with visually appealing presentation using design elements instead of photographic images
 - **Trigger**: Navigate to services page or click service category
-- **Progression**: User views enhanced service grid → sees gradient cards with heating/boiler images and hover animations → reads service details → sees pricing/features → clicks CTA button → contact options appear
-- **Success criteria**: All services displayed with professional styling, real heating equipment images, gradient backgrounds, enhanced icons, 3D hover effects, clear descriptions, and prominent CTAs
+- **Progression**: User views enhanced service grid → sees gradient cards with SVG patterns, animated icons, and hover animations → reads service details → sees pricing/features → clicks CTA button → contact options appear
+- **Success criteria**: All services displayed with professional styling, gradient backgrounds, SVG decorative elements, enhanced duotone icons, 3D hover effects, clear descriptions, and prominent CTAs
 
-### Visual Content & Imagery
-- **Functionality**: Professional heating and plumbing related images throughout the website using free Unsplash resources with optimized parameters (w=800, h=600, fit=crop, q=85)
-- **Purpose**: Create visual credibility, showcase professional equipment, and enhance user engagement with relevant imagery while maintaining fast load times
-- **Trigger**: Page loads with optimized images from Unsplash CDN
-- **Progression**: Hero sections display boiler/heating backgrounds → Service cards show equipment images → Gallery sections display professional installations → About page shows engineers at work
-- **Success criteria**: All images load quickly from Unsplash CDN, are relevant to heating/plumbing, properly sized (800x600px), high quality (q=85), and enhance rather than distract from content
+### Visual Design Elements
+- **Functionality**: Professional appearance achieved through SVG patterns, gradients, animated icons, and design elements instead of photographic images
+- **Purpose**: Create visual interest and hierarchy while maintaining fast load times and ensuring the design focuses on service information
+- **Trigger**: Page loads with inline SVG patterns and CSS gradients
+- **Progression**: Hero sections display gradient backgrounds with SVG patterns → Service cards show decorative geometric patterns with large duotone icons → Sections use color-coded gradients → Icon animations draw attention to key features
+- **Success criteria**: All design elements render instantly, create visual hierarchy, use appropriate colors for heating/emergency services, and enhance rather than distract from content
 
-**Image Sources Used** (All from Unsplash - Free to use):
-- Hero Background: Modern boiler installation (photo-1621905252507-b35492cc74b4)
-- Boiler Repair: Professional boiler work (photo-1621905252507-b35492cc74b4)
-- Boiler Installation: Heating system components (photo-1581578731548-c64695cc6952)
-- Boiler Service: New boiler installation (photo-1607400201889-565b1ee75f8e)
-- Emergency Heating: Residential heating system (photo-1635863138275-d9b33299680b)
-- Central Heating: Heat pump exterior (photo-1633356122102-3fe601e05bd2)
-- Power Flush: Industrial heating equipment (photo-1504328345606-18bbc8c9d7d1)
-- Radiator Repair: Close-up radiator detail (photo-1558618666-fcd25c85cd64)
-- Emergency Plumbing: Plumbing tools and equipment (photo-1590402494682-cd3fb53b1f70)
-- Bathroom Plumbing: Modern bathroom fixtures (photo-1620626011761-996317b8d101)
-- Gas Safety: Pressure gauge inspection (photo-1581092160562-40aa08e78837)
-- Smart Heating: Digital thermostat control (photo-1558002038-1055907df827)
-- Commercial Heating: Office/commercial setting (photo-1497366811353-6870744d04b2)
+**Design Elements Used**:
+- Hero Background: Gradient overlay with subtle SVG dot and wave patterns for texture
+- Service Cards: Gradient backgrounds (blue, orange, green, purple) with decorative SVG patterns and oversized Phosphor duotone icons
+- Header Sections: Geometric SVG patterns creating subtle backgrounds without loading external images
+- Feature Highlights: Icon-based design with circular gradient backgrounds and animated hover effects
+- Emergency Sections: Red/orange gradient patterns with pulsing icon animations to convey urgency
 
 ### Multi-Page Navigation
 - **Functionality**: Full website structure with Home, Services, Coverage Areas, About, Contact pages, plus individual city landing pages

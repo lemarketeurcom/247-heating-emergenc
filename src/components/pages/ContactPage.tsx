@@ -198,14 +198,21 @@ export function ContactPage({ onRequestQuote }: ContactPageProps) {
 
       <section className="py-16 md:py-20 bg-muted">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-          <div className="relative overflow-hidden rounded-xl shadow-2xl mb-8 h-64">
-            <img 
-              src="https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=1200&q=85" 
-              alt="Emergency heating service"
-              className="w-full h-full object-cover"
-            />
+          <div className="relative overflow-hidden rounded-xl shadow-2xl mb-8 h-64 bg-gradient-to-br from-red-600/30 via-orange-600/20 to-yellow-600/10">
+            <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="emergency-pattern" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+                  <circle cx="25" cy="25" r="2.5" fill="currentColor" className="text-red-700" opacity="0.5" />
+                  <circle cx="10" cy="40" r="1.5" fill="currentColor" className="text-orange-700" opacity="0.4" />
+                  <circle cx="40" cy="10" r="1.5" fill="currentColor" className="text-yellow-700" opacity="0.4" />
+                  <path d="M 15 15 L 35 35" stroke="currentColor" strokeWidth="0.5" opacity="0.2" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#emergency-pattern)" />
+            </svg>
             <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/60 to-primary/30" />
-            <div className="absolute inset-0 flex items-center justify-center">
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <Phone size={64} weight="duotone" className="text-accent mb-4 animate-pulse" />
               <div className="text-primary-foreground text-center">
                 <h2 className="text-3xl md:text-4xl font-bold mb-2">
                   Emergency Heating Service
