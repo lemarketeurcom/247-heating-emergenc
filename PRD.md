@@ -114,6 +114,42 @@ A professional emergency heating services portal for 247heating.co.uk that provi
 - **Progression**: User fills form fields (name, email, phone, postcode, service type, message) → validates inputs → submission shows success message → data persisted locally
 - **Success criteria**: Form validation works, clear error messages, success confirmation displayed
 
+### Legal & Compliance Pages
+- **Functionality**: Comprehensive Privacy Policy, Terms of Service, and Cookie Policy pages with unique, human-written content that appears natural and professional
+- **Purpose**: Meet legal requirements (UK GDPR, ePrivacy regulations), build trust, protect business interests, and improve SEO with quality content
+- **Trigger**: User clicks legal page links in footer or "Learn More" from cookie consent banner
+- **Progression**: User clicks legal link in footer → navigates to dedicated legal page → reads comprehensive policy in plain language → can contact company with questions → can navigate to other legal pages
+- **Success criteria**: 
+  - All three legal pages contain 100% original, human-written content (AI-undetectable)
+  - Content written in conversational, accessible plain English that sounds natural
+  - Privacy Policy covers data collection, usage, sharing, retention, user rights, cookies, and contact information
+  - Terms of Service covers service description, booking process, pricing, warranties, liability limitations, and dispute resolution
+  - Cookie Policy explains what cookies are, types used, how to manage preferences, and third-party cookies
+  - All pages properly formatted with clear headings, sections, and readable typography
+  - SEO-optimized with appropriate meta tags and descriptions
+  - Mobile-responsive with easy readability on all devices
+  - Dated with "Last updated" timestamp
+  - Accessible navigation between legal pages
+
+### Cookie Consent Banner
+- **Functionality**: GDPR-compliant cookie consent popup with accept/reject options and persistent preference storage
+- **Purpose**: Comply with UK ePrivacy regulations and GDPR requirements for cookie usage consent
+- **Trigger**: Appears automatically 1 second after first visit if no preference stored; never shows again once user makes choice
+- **Progression**: Page loads → 1s delay → cookie banner slides up from bottom with backdrop on mobile → user reads notice → chooses "Accept All Cookies", "Necessary Only", or "Learn More" → preference saved permanently → banner disappears with smooth animation → can close temporarily with X button
+- **Success criteria**: 
+  - Banner appears only for first-time visitors or those who haven't made a choice
+  - Fully mobile-optimized with backdrop overlay on mobile, clean appearance on desktop
+  - Three clear action buttons: Accept All (primary accent color), Necessary Only (outline), Learn More (ghost)
+  - Animated entrance/exit using framer-motion (smooth spring animation)
+  - Cookie icon and friendly, conversational copy explaining cookie usage
+  - Preference persists across sessions using useKV storage
+  - Close button (X) allows temporary dismissal without choosing
+  - "Learn More" navigates to Cookie Policy page
+  - Respects safe areas on mobile devices (notch/home indicator)
+  - High z-index (100) to appear above all other content
+  - Accessible with proper ARIA labels and keyboard navigation
+  - Doesn't block critical functionality if dismissed without choice
+
 ## Edge Case Handling
 - **Invalid Postcodes**: Display friendly error message suggesting format (e.g., "Please enter a valid UK postcode like SW1A 1AA")
 - **Empty Form Submissions**: Prevent submission and highlight required fields with validation messages

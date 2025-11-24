@@ -4,12 +4,16 @@ import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { MobileContactBar } from '@/components/MobileContactBar'
 import { ContactDialog } from '@/components/ContactDialog'
+import { CookieConsent } from '@/components/CookieConsent'
 import { HomePage } from '@/components/pages/HomePage'
 import { ServicesPage } from '@/components/pages/ServicesPage'
 import { CoveragePage } from '@/components/pages/CoveragePage'
 import { AboutPage } from '@/components/pages/AboutPage'
 import { ContactPage } from '@/components/pages/ContactPage'
 import { CityPage } from '@/components/pages/CityPage'
+import { PrivacyPolicyPage } from '@/components/pages/PrivacyPolicyPage'
+import { TermsOfServicePage } from '@/components/pages/TermsOfServicePage'
+import { CookiePolicyPage } from '@/components/pages/CookiePolicyPage'
 import { useKV } from '@github/spark/hooks'
 
 function App() {
@@ -65,6 +69,12 @@ function App() {
         return <AboutPage />
       case 'contact':
         return <ContactPage onRequestQuote={() => handleContactClick()} />
+      case 'privacy-policy':
+        return <PrivacyPolicyPage />
+      case 'terms-of-service':
+        return <TermsOfServicePage />
+      case 'cookie-policy':
+        return <CookiePolicyPage />
       default:
         return (
           <HomePage 
@@ -93,6 +103,8 @@ function App() {
         selectedService={selectedService || ''}
         defaultPostcode={userPostcode || ''}
       />
+
+      <CookieConsent />
 
       <Toaster position="top-center" />
     </div>

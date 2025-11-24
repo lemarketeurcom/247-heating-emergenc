@@ -116,9 +116,24 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-secondary-foreground/70">
           <p>© {currentYear} 247heating.co.uk. All rights reserved.</p>
           <div className="flex gap-6">
-            <button className="hover:text-accent transition-colors">Privacy Policy</button>
-            <button className="hover:text-accent transition-colors">Terms of Service</button>
-            <button className="hover:text-accent transition-colors">Cookie Policy</button>
+            <button 
+              onClick={() => onNavigate('privacy-policy')}
+              className="hover:text-accent transition-colors"
+            >
+              Privacy Policy
+            </button>
+            <button 
+              onClick={() => onNavigate('terms-of-service')}
+              className="hover:text-accent transition-colors"
+            >
+              Terms of Service
+            </button>
+            <button 
+              onClick={() => onNavigate('cookie-policy')}
+              className="hover:text-accent transition-colors"
+            >
+              Cookie Policy
+            </button>
           </div>
         </div>
 
