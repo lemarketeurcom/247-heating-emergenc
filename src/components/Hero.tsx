@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Phone, WhatsappLogo, Lightning, CheckCircle, Clock, Certificate } from '@phosphor-icons/react'
 import { CONTACT_INFO } from '@/lib/constants'
 import { validateUKPostcode, formatPostcode } from '@/lib/postcode-validator'
+import { motion } from 'framer-motion'
+import { HeroBackground } from './HeroBackground'
 
 interface HeroProps {
   onPostcodeSubmit: (postcode: string) => void
@@ -13,6 +15,19 @@ interface HeroProps {
 export function Hero({ onPostcodeSubmit }: HeroProps) {
   const [postcode, setPostcode] = useState('')
   const [error, setError] = useState('')
+  const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 })
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({
+        x: (e.clientX / window.innerWidth) * 100,
+        y: (e.clientY / window.innerHeight) * 100
+      })
+    }
+
+    window.addEventListener('mousemove', handleMouseMove)
+    return () => window.removeEventListener('mousemove', handleMouseMove)
+  }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -41,23 +56,21 @@ export function Hero({ onPostcodeSubmit }: HeroProps) {
 
   return (
     <div className="relative bg-gradient-to-br from-primary via-primary to-secondary text-primary-foreground overflow-hidden min-h-[600px] md:min-h-[700px]">
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMzLjMxNCAwIDYgMi42ODYgNiA2cy0yLjY4NiA2LTYgNi02LTIuNjg2LTYtNiAyLjY4Ni02IDYtNnptLTEyIDEyYzMuMzE0IDAgNiAyLjY4NiA2IDZzLTIuNjg2IDYtNiA2LTYtMi42ODYtNi02IDIuNjg2LTYgNi02eiIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIiBzdHJva2Utd2lkdGg9IjEiLz48L2c+PC9zdmc+')] opacity-20" />
-      <div className="absolute inset-0">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="heating-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-              <circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.05)" />
-              <circle cx="75" cy="75" r="2" fill="rgba(255,255,255,0.05)" />
-              <path d="M 50 30 Q 50 40 60 50" stroke="rgba(255,255,255,0.03)" strokeWidth="1" fill="none" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#heating-pattern)" />
-        </svg>
-      </div>
+      <HeroBackground mousePosition={mousePosition} />
       
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-24 lg:py-32 relative z-10">
+      <motion.div 
+        className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-24 lg:py-32 relative z-10"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
         <div className="max-w-4xl mx-auto text-center">
-          <div className="flex flex-wrap justify-center gap-3 mb-6">
+          <motion.div 
+            className="flex flex-wrap justify-center gap-3 mb-6"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             <Badge className="bg-accent text-accent-foreground hover:bg-accent text-base px-4 py-1.5 shadow-lg">
               <Lightning size={16} weight="fill" className="mr-1" />
               24/7 Emergency Service
@@ -66,18 +79,34 @@ export function Hero({ onPostcodeSubmit }: HeroProps) {
               <Certificate size={16} weight="fill" className="mr-1" />
               Gas Safe Registered
             </Badge>
-          </div>
+          </motion.div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-tight drop-shadow-lg">
+          <motion.h1 
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-tight drop-shadow-lg"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
             Emergency Heating & Boiler Services Across the UK
-          </h1>
+          </motion.h1>
           
-          <p className="text-lg md:text-xl text-primary-foreground/95 mb-8 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
+          <motion.p 
+            className="text-lg md:text-xl text-primary-foreground/95 mb-8 max-w-2xl mx-auto leading-relaxed drop-shadow-md"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
             Fast, reliable heating repairs and installations by fully qualified Gas Safe engineers. 
             Available 24/7 for emergencies. No call-out charge.
-          </p>
+          </motion.p>
 
-          <form onSubmit={handleSubmit} className="max-w-2xl mx-auto mb-10">
+          <motion.form 
+            onSubmit={handleSubmit} 
+            className="max-w-2xl mx-auto mb-10"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+          >
             <div className="flex flex-col sm:flex-row gap-3 bg-background/95 backdrop-blur-sm p-3 rounded-lg shadow-2xl">
               <Input
                 type="text"
@@ -103,9 +132,14 @@ export function Hero({ onPostcodeSubmit }: HeroProps) {
                 {error}
               </p>
             )}
-          </form>
+          </motion.form>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
             <Button 
               size="lg" 
               onClick={() => window.location.href = `tel:${CONTACT_INFO.phone}`}
@@ -123,20 +157,32 @@ export function Hero({ onPostcodeSubmit }: HeroProps) {
               <WhatsappLogo size={24} weight="fill" className="mr-2" />
               WhatsApp Us
             </Button>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+          <motion.div 
+            className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+          >
             {features.map((feature, index) => (
-              <div key={index} className="flex flex-col items-center gap-2 text-primary-foreground/95 backdrop-blur-sm bg-primary-foreground/5 rounded-lg p-4 hover:bg-primary-foreground/10 transition-all">
+              <motion.div 
+                key={index} 
+                className="flex flex-col items-center gap-2 text-primary-foreground/95 backdrop-blur-sm bg-primary-foreground/5 rounded-lg p-4 hover:bg-primary-foreground/10 transition-all"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.8 + index * 0.1 }}
+                whileHover={{ scale: 1.05, y: -5 }}
+              >
                 <div className="text-accent drop-shadow-md">
                   {feature.icon}
                 </div>
                 <p className="text-sm font-medium text-center drop-shadow-sm">{feature.text}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </div>
   )
 }
