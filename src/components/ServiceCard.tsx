@@ -14,28 +14,28 @@ export function ServiceCard({ service, onContactClick }: ServiceCardProps) {
   const getIcon = () => {
     switch (service.icon) {
       case 'wrench':
-        return <Wrench size={40} weight="duotone" />
+        return <Wrench size={48} weight="duotone" />
       case 'flame':
-        return <Flame size={40} weight="duotone" />
+        return <Flame size={48} weight="duotone" />
       case 'check-circle':
-        return <CheckCircle size={40} weight="duotone" />
+        return <CheckCircle size={48} weight="duotone" />
       case 'lightning':
-        return <Lightning size={40} weight="duotone" />
+        return <Lightning size={48} weight="duotone" />
       case 'gauge':
-        return <Gauge size={40} weight="duotone" />
+        return <Gauge size={48} weight="duotone" />
       case 'drop':
-        return <Drop size={40} weight="duotone" />
+        return <Drop size={48} weight="duotone" />
       default:
-        return <Wrench size={40} weight="duotone" />
+        return <Wrench size={48} weight="duotone" />
     }
   }
 
   const getCategoryBadge = () => {
     const colors = {
-      boiler: 'bg-blue-100 text-blue-800 border-blue-200',
-      heating: 'bg-orange-100 text-orange-800 border-orange-200',
-      plumbing: 'bg-cyan-100 text-cyan-800 border-cyan-200',
-      emergency: 'bg-red-100 text-red-800 border-red-200'
+      boiler: 'bg-blue-50 text-blue-700 border-blue-200',
+      heating: 'bg-orange-50 text-orange-700 border-orange-200',
+      plumbing: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+      emergency: 'bg-red-50 text-red-700 border-red-200'
     }
     
     return (
@@ -45,27 +45,51 @@ export function ServiceCard({ service, onContactClick }: ServiceCardProps) {
     )
   }
 
+  const getCategoryGradient = () => {
+    switch (service.category) {
+      case 'boiler':
+        return 'from-blue-500/10 via-blue-400/5 to-transparent'
+      case 'heating':
+        return 'from-orange-500/10 via-orange-400/5 to-transparent'
+      case 'plumbing':
+        return 'from-cyan-500/10 via-cyan-400/5 to-transparent'
+      case 'emergency':
+        return 'from-red-500/10 via-red-400/5 to-transparent'
+      default:
+        return 'from-accent/10 via-accent/5 to-transparent'
+    }
+  }
+
   return (
     <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-t-4 border-t-transparent hover:border-t-accent h-full flex flex-col relative overflow-hidden bg-gradient-to-br from-card to-card/50">
       <div className="absolute inset-0 bg-gradient-to-br from-accent/0 via-accent/0 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       
-      <div className="relative h-32 overflow-hidden bg-gradient-to-br from-accent/10 via-accent/5 to-transparent">
-        <svg className="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
+      <div className={`relative h-40 overflow-hidden bg-gradient-to-br ${getCategoryGradient()}`}>
+        <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <pattern id={`pattern-${service.id}`} x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-              <circle cx="20" cy="20" r="1.5" fill="currentColor" className="text-accent" opacity="0.3" />
-              <circle cx="10" cy="30" r="1" fill="currentColor" className="text-accent" opacity="0.2" />
-              <circle cx="30" cy="10" r="1" fill="currentColor" className="text-accent" opacity="0.2" />
+            <pattern id={`pattern-${service.id}`} x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+              <circle cx="30" cy="30" r="2" fill="currentColor" className="text-accent" opacity="0.4" />
+              <circle cx="15" cy="45" r="1.5" fill="currentColor" className="text-accent" opacity="0.3" />
+              <circle cx="45" cy="15" r="1.5" fill="currentColor" className="text-accent" opacity="0.3" />
+              <circle cx="0" cy="0" r="1" fill="currentColor" className="text-accent" opacity="0.2" />
+              <circle cx="60" cy="60" r="1" fill="currentColor" className="text-accent" opacity="0.2" />
+              <line x1="30" y1="30" x2="15" y2="45" stroke="currentColor" className="text-accent" strokeWidth="0.5" opacity="0.15" />
+              <line x1="30" y1="30" x2="45" y2="15" stroke="currentColor" className="text-accent" strokeWidth="0.5" opacity="0.15" />
             </pattern>
+            <linearGradient id={`gradient-${service.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="currentColor" className="text-accent" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="currentColor" className="text-accent" stopOpacity="0" />
+            </linearGradient>
           </defs>
           <rect width="100%" height="100%" fill={`url(#pattern-${service.id})`} />
+          <rect width="100%" height="100%" fill={`url(#gradient-${service.id})`} />
         </svg>
-        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
         <div className="absolute top-4 right-4">
           {getCategoryBadge()}
         </div>
-        <div className="absolute bottom-4 left-6 w-20 h-20 bg-gradient-to-br from-accent/30 to-accent/10 rounded-2xl flex items-center justify-center text-accent group-hover:from-accent group-hover:to-accent/90 group-hover:text-accent-foreground transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg">
-          <div className="scale-125">
+        <div className="absolute bottom-4 left-6 w-24 h-24 bg-gradient-to-br from-accent/40 to-accent/20 rounded-2xl flex items-center justify-center text-accent group-hover:from-accent group-hover:to-accent/90 group-hover:text-accent-foreground transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 shadow-xl">
+          <div className="scale-100 group-hover:scale-110 transition-transform duration-300">
             {getIcon()}
           </div>
         </div>

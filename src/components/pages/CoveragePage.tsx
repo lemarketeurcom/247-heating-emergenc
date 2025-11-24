@@ -68,7 +68,7 @@ export function CoveragePage({ onNavigate }: CoveragePageProps) {
                   className={`hover:shadow-lg transition-all border-l-4 border-l-accent ${citySlug ? 'cursor-pointer hover:scale-105' : ''}`}
                   onClick={() => {
                     if (citySlug) {
-                      onNavigate(`city/${citySlug}`)
+                      onNavigate(`emergency-boiler-repair-${citySlug}`)
                     }
                   }}
                 >

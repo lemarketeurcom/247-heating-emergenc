@@ -39,8 +39,8 @@ function App() {
   }
 
   const renderPage = () => {
-    if (page.startsWith('city/')) {
-      const citySlug = page.replace('city/', '')
+    if (page.startsWith('emergency-boiler-repair-')) {
+      const citySlug = page.replace('emergency-boiler-repair-', '')
       return <CityPage citySlug={citySlug} />
     }
 

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Phone, CheckCircle, Clock, Shield, MapPin, Wrench } from '@phosphor-icons/react'
 import { getCityContent } from '@/lib/city-content'
 import { CONTACT_INFO, SERVICES } from '@/lib/constants'
+import { PageSEO } from '@/components/PageSEO'
 
 interface CityPageProps {
   citySlug: string
@@ -27,8 +28,95 @@ export function CityPage({ citySlug }: CityPageProps) {
     window.location.href = `tel:${CONTACT_INFO.phone}`
   }
 
+  const seoTitle = `${city.heroTitle} | 247 Heating`
+  const seoDescription = city.heroDescription
+  const seoKeywords = `emergency boiler repair ${city.name}, boiler repair ${city.name}, heating engineer ${city.name}, Gas Safe engineer ${city.name}, emergency heating ${city.name}, boiler installation ${city.name}, boiler service ${city.name}, ${city.region} heating, 24/7 boiler repair ${city.name}, emergency plumber ${city.name}`
+  const canonicalUrl = `https://247heating.co.uk/emergency-boiler-repair-${citySlug}`
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": `247 Heating - ${city.name}`,
+    "image": "https://247heating.co.uk/og-image.jpg",
+    "telephone": "+447428693250",
+    "email": "contact@247heating.co.uk",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": city.name,
+      "addressRegion": city.region,
+      "addressCountry": "GB"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "addressCountry": "GB"
+    },
+    "url": canonicalUrl,
+    "priceRange": "££",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "description": seoDescription,
+    "areaServed": {
+      "@type": "City",
+      "name": city.name,
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": city.region
+      }
+    },
+    "serviceType": [
+      "Emergency Boiler Repair",
+      "Boiler Installation",
+      "Central Heating Repair",
+      "Boiler Servicing",
+      "Emergency Heating Service",
+      "Gas Safety Certificates"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Heating Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Emergency Boiler Repair",
+            "description": `24/7 emergency boiler repair service in ${city.name}. Fast response by Gas Safe registered engineers.`
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Boiler Installation",
+            "description": `Professional boiler installation service in ${city.name}. Energy efficient models with full certification.`
+          }
+        }
+      ]
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "127"
+    }
+  }
+
   return (
     <div>
+      <PageSEO 
+        title={seoTitle}
+        description={seoDescription}
+        canonical={canonicalUrl}
+        keywords={seoKeywords}
+        ogType="website"
+        structuredData={structuredData}
+      />
+      
       <div className="bg-gradient-to-br from-primary via-primary to-secondary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="max-w-4xl">

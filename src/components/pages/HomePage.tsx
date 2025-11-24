@@ -11,6 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Separator } from '@/components/ui/separator'
 import { Phone, WhatsappLogo, CheckCircle, Shield, Clock, Users, Star, Flame, Wrench, Certificate, Gauge } from '@phosphor-icons/react'
 import { SERVICES, FAQ_ITEMS, CONTACT_INFO } from '@/lib/constants'
+import { PageSEO } from '@/components/PageSEO'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
@@ -38,6 +39,13 @@ export function HomePage({ onPostcodeSubmit, onContactClick }: HomePageProps) {
 
   return (
     <div>
+      <PageSEO 
+        title="247 Heating - Emergency Heating & Boiler Services UK | 24/7 Available"
+        description="Professional 24/7 emergency heating and boiler services across the UK. Gas Safe registered engineers. Boiler repairs, installations, servicing. No call-out charge. Get instant quote."
+        canonical="https://247heating.co.uk/"
+        keywords="emergency heating, boiler repair, boiler service, Gas Safe engineer, central heating repair, boiler installation, plumbing services, 24/7 heating UK, emergency plumber"
+      />
+      
       <Hero onPostcodeSubmit={onPostcodeSubmit} />
 
       <section className="py-12 md:py-16 bg-primary/5">
